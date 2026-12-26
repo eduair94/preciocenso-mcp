@@ -1,0 +1,15 @@
+{
+  "name": "preciocenso",
+  "owner": { "name": "PrecioCenso", "url": "https://mercadolibre.checkleaked.cc" },
+  "metadata": { "description": "Mercado Libre prices for Claude Code. Independent, not affiliated with MercadoLibre, Inc." },
+  "plugins": [
+    {
+      "name": "mercado-libre-prices",
+      "source": "./",
+      "description": "Agent Skill: Mercado Libre search, product data and price history in 18 countries through the unofficial PrecioCenso API.",
+      "version": "1.0.0",
+      "category": "productivity",
+      "homepage": "https://mercadolibre.checkleaked.cc/en/mcp-server"
+    }
+  ]
+}

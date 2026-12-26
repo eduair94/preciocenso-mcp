@@ -1,0 +1,8 @@
+{
+  "name": "mercado-libre-prices",
+  "version": "1.0.0",
+  "description": "Mercado Libre products and price history, by PrecioCenso. Unofficial. Works without a key.",
+  "mcpServers": {
+    "mercadolibre": { "httpUrl": "https://mercadolibre-api.checkleaked.cc/mcp" }
+  }
+}
