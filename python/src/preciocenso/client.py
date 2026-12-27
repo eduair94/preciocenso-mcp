@@ -16,7 +16,7 @@ from urllib.parse import quote, urlencode
 from .key_usage import KeyUsage
 
 BASE_URL = "https://mercadolibre-api.checkleaked.cc"
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 Json = Dict[str, Any]
 #: Status, headers with lower case names, and body of an answer.

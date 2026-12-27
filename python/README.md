@@ -1,5 +1,7 @@
 # preciocenso
 
+<!-- mcp-name: com.checkleaked/mercadolibre -->
+
 Mercado Libre products, prices and price history in 18 countries, for Python and AI apps. One package with a client and a
 local MCP server, and no dependencies. The same for Node.js: [`preciocenso` on npm](https://www.npmjs.com/package/preciocenso).
 
