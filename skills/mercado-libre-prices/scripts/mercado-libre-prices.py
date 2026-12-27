@@ -17,7 +17,7 @@ import urllib.request
 URL = "https://mercadolibre-api.checkleaked.cc/mcp"
 KEY_ENV = "PRECIOCENSO_KEY"
 KEY_HELP = "Free trial key: https://mercadolibre.checkleaked.cc/en/start?plan=trial"
-AGENT = "mercado-libre-prices-skill/1.0.0"
+AGENT = "mercado-libre-prices-skill/1.1.0"
 KEY_REQUIRED = False
 
 

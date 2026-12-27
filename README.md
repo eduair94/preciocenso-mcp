@@ -94,6 +94,14 @@ A [trial key](https://mercadolibre.checkleaked.cc/en/start?plan=trial&src=github
 claude mcp add --transport http mercadolibre https://mercadolibre-api.checkleaked.cc/mcp --header "x-api-key: YOUR_KEY"
 ```
 
+## Let your assistant buy the requests
+
+When a task needs more than there is, your assistant can buy a pack and you only pay. It tells you the pack and the price, and
+when you agree it gives you a PayPal or crypto payment page. Once you paid, it goes on with the task in the same conversation:
+no key to copy and nothing to set up again. The key also arrives in your email. Packs are one payment and nothing renews.
+
+Programs without MCP do the same over HTTP: <https://mercadolibre.checkleaked.cc/api/agent> has the packs and the steps.
+
 ## Tools
 
 | Tool | What it returns |

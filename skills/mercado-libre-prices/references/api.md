@@ -33,6 +33,20 @@ curl -X POST https://mercadolibre-api.checkleaked.cc/mcp \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"mercadolibre_topic","arguments":{"id":"iphone"}}}'
 ```
 
+## Buying requests
+
+`GET https://mercadolibre.checkleaked.cc/api/agent` has the packs, their prices and the steps. The user agrees to the price first
+and pays on the page of the answer.
+
+```bash
+curl -X POST https://mercadolibre.checkleaked.cc/api/agent/orders -H "content-type: application/json" \
+  -d '{"requests":20000,"email":"USER_EMAIL","payWith":"paypal"}'
+curl -X POST https://mercadolibre.checkleaked.cc/api/agent/orders/status -H "content-type: application/json" \
+  -d '{"orderId":"ORDER_ID","token":"TOKEN"}'
+```
+
+The first gives `orderId`, `token`, `amount` and `payUrl`; the second, every 10 seconds, gives `apiKey` once `status` is `paid`.
+
 ## Errors
 
 Refusals look like `{"error":{"code":"key","message":"..."}}`.

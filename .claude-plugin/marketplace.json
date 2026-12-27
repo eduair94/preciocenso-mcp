@@ -7,7 +7,7 @@
       "name": "mercado-libre-prices",
       "source": "./",
       "description": "Agent Skill: Mercado Libre search, product data and price history in 18 countries through the unofficial PrecioCenso API.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "category": "productivity",
       "homepage": "https://mercadolibre.checkleaked.cc/en/mcp-server"
     }
