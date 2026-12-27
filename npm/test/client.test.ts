@@ -155,6 +155,13 @@ describe('requests', () => {
     await expect(client([], { fetch, timeoutMs: 20 }).api.topics()).rejects.toMatchObject({ code: 'timeout' });
   });
 
+  it('stop on time also when the body of the answer does not hear the signal', async () => {
+    const stalled = async () => new Response(new ReadableStream());
+    await expect(client([], { fetch: stalled, timeoutMs: 20 }).api.topics()).rejects.toMatchObject({ code: 'timeout' });
+    const mine = AbortSignal.timeout(20);
+    await expect(client([], { fetch: stalled }).api.topics({ signal: mine })).rejects.toBe(mine.reason);
+  });
+
   it('never follow a redirect with the key', async () => {
     const seen: RequestInit[] = [];
     const fetch = async (_url: string, init: RequestInit) => {

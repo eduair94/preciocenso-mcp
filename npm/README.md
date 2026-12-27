@@ -13,7 +13,7 @@ typed client and a local MCP server, and no dependencies. The same for Python: [
 npx -y preciocenso mcp
 ```
 
-It works without a key, with lists of ten rows and 40 requests in 15 minutes. Put your key in `PRECIOCENSO_KEY` for the rest.
+It works without a key, with lists of ten rows and 40 requests in 15 minutes, 160 a day. Put your key in `PRECIOCENSO_KEY` for the rest.
 
 **Claude Code**
 

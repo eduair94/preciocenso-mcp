@@ -1,7 +1,7 @@
 # Mercado Libre MCP server and Agent Skill, by PrecioCenso
 
 Ask Claude, ChatGPT, Cursor or a script what a product costs on Mercado Libre, whether a discount is real, and where in Latin
-America it is cheapest. Seven read-only tools on a hosted [Model Context Protocol](https://modelcontextprotocol.io) server, 18
+America it is cheapest. Eight read-only tools on a hosted [Model Context Protocol](https://modelcontextprotocol.io) server, 18
 countries. **It works without a key**, so you can try it now.
 
 > Independent service. Not affiliated with, endorsed by or sponsored by MercadoLibre, Inc. This is an unofficial API: it reads
@@ -54,12 +54,37 @@ VS Code (`.vscode/mcp.json`):
 
 Gemini CLI: `gemini extensions install https://github.com/eduair94/preciocenso-mcp`
 
+## Run it on your machine
+
+For apps that start a command instead of opening an address:
+
+```bash
+npx -y preciocenso mcp      # Node.js 22 or later
+uvx preciocenso mcp         # Python 3.8 or later
+```
+
+```json
+{
+  "mcpServers": {
+    "mercadolibre": {
+      "command": "npx",
+      "args": ["-y", "preciocenso", "mcp"],
+      "env": { "PRECIOCENSO_KEY": "your-key" }
+    }
+  }
+}
+```
+
+The key is optional here too. The command passes every message on to the hosted server, so new tools appear without an update.
+The same packages print the balance of your key (`npx -y preciocenso usage`, free) and are the API clients for
+[JavaScript and TypeScript](npm/README.md) and [Python](python/README.md).
+
 ## With and without a key
 
 | | No key | Key |
 | --- | --- | --- |
 | Rows per list | 10 | as many as you ask for, up to 50 or 100 |
-| Limit | 40 requests in 15 minutes | the requests of your pack |
+| Limit | 40 requests in 15 minutes, 160 a day | the requests of your pack |
 | REST API | no | yes |
 
 A [trial key](https://mercadolibre.checkleaked.cc/en/start?plan=trial&src=github) gives 100 requests for 7 days, free. See
@@ -80,6 +105,7 @@ claude mcp add --transport http mercadolibre https://mercadolibre-api.checkleake
 | `mercadolibre_price_drops` | Products whose recorded price fell in the last days |
 | `mercadolibre_topics` | The searches we repeat every day, with their newest figures |
 | `mercadolibre_topic` | One of them in eight countries, in local currency and in dollars |
+| `mercadolibre_usage` | Balance and usage of your key, free |
 
 Prices are recorded since 26 December 2026, so histories are still short. Each product history says how many days it rests on.
 
