@@ -44,10 +44,16 @@ without an update. Apps that accept an address can use that one directly.
 PRECIOCENSO_KEY=your-key uvx preciocenso usage
 ```
 
+In PowerShell: `$env:PRECIOCENSO_KEY="your-key"; uvx preciocenso usage`
+
 Requests left, when the key ends, how long the balance lasts, and what you asked per day. It is free. In code it is
 `usage()`, and in an AI app the tool `mercadolibre_usage`. The same on a page: [your panel](https://mercadolibre-key.checkleaked.cc).
 
 ## In your code
+
+An answer uses one request. So does "not found" (404): nothing exists for that id or search, or there are too few prices.
+What the API refuses or cannot read uses none. When an answer is lost on the way it may have been counted, so the client
+does not ask again.
 
 The API needs a key. A [trial key](https://mercadolibre.checkleaked.cc/en/start?plan=trial) gives 100 requests for 7 days,
 free and without a card. For more, see the [prices](https://mercadolibre.checkleaked.cc/en/pricing).
