@@ -158,8 +158,9 @@ describe('requests', () => {
   it('stop on time also when the body of the answer does not hear the signal', async () => {
     const stalled = async () => new Response(new ReadableStream());
     await expect(client([], { fetch: stalled, timeoutMs: 20 }).api.topics()).rejects.toMatchObject({ code: 'timeout' });
-    const mine = AbortSignal.timeout(20);
-    await expect(client([], { fetch: stalled }).api.topics({ signal: mine })).rejects.toBe(mine.reason);
+    const [mine, reason] = [new AbortController(), new Error('stopped')];
+    setTimeout(() => mine.abort(reason), 20);
+    await expect(client([], { fetch: stalled }).api.topics({ signal: mine.signal })).rejects.toBe(reason);
   });
 
   it('never follow a redirect with the key', async () => {
