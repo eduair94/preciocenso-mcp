@@ -137,7 +137,7 @@ export class PrecioCenso {
         const text = await response.text();
         const left = response.headers.get('x-requests-left');
         if (left !== null) this.requestsLeft = Number(left);
-        if (response.ok) return JSON.parse(text) as T;
+        if (response.ok) return parsed(text) as T;
         // Without retry-after, 429 means that the key has no requests left.
         const seconds = Number(response.headers.get('retry-after') ?? Number.NaN);
         if (last || !(response.status >= 500 || (response.status === 429 && seconds >= 0))) {
@@ -158,6 +158,8 @@ export class PrecioCenso {
   #ask(url: string, signal?: AbortSignal): Promise<Response> {
     const timeout = AbortSignal.timeout(this.#timeoutMs);
     return this.#fetch(url, {
+      // The API never redirects. Following one would send the key to another address.
+      redirect: 'error',
       headers: { accept: 'application/json', 'x-api-key': this.#key, 'user-agent': `preciocenso-npm/${VERSION}` },
       signal: signal ? anySignal(signal, timeout) : timeout,
     });
@@ -170,6 +172,15 @@ export function productId(idOrUrl: string): string {
   const id = /^https?:/i.test(text) ? /\/u?p\/(M[A-Z]{2}U?\d{4,14})/i.exec(text)?.[1] : text;
   if (!id) throw new PrecioCensoError('That address has no product id: it comes after /p/ or /up/.', 'config');
   return id.toUpperCase();
+}
+
+/** The JSON of a good answer. It was counted already, so a broken one is an error and not a reason to ask again. */
+function parsed(text: string): unknown {
+  try {
+    return JSON.parse(text);
+  } catch (cause) {
+    throw new PrecioCensoError('The answer of the API is not valid JSON.', 'network', 200, { cause });
+  }
 }
 
 function refusal(status: number, text: string): PrecioCensoError {

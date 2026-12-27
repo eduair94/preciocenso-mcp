@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import http.client
 import json
 import os
 import re
@@ -187,7 +188,7 @@ class PrecioCenso:
             wait = 0.5 * 2**attempt
             try:
                 status, headers, body = self._send(url, self._headers, self._timeout)
-            except OSError as error:
+            except (OSError, http.client.HTTPException) as error:
                 timed_out = isinstance(getattr(error, "reason", error), TimeoutError)
                 if last or timed_out:
                     raise PrecioCensoError(f"Could not reach the API: {error}", "network") from error
@@ -195,7 +196,7 @@ class PrecioCenso:
                 if "x-requests-left" in headers:
                     self.requests_left = int(headers["x-requests-left"])
                 if 200 <= status < 300:
-                    return cast(Json, json.loads(body))
+                    return _parsed(body, status)
                 # Without retry-after, 429 means that the key has no requests left.
                 after = headers.get("retry-after", "")
                 if last or not (status >= 500 or (status == 429 and after.isdigit())):
@@ -208,6 +209,15 @@ class PrecioCenso:
 
 def _text(value: Any) -> str:
     return str(value).lower() if isinstance(value, bool) else str(value)
+
+
+def _parsed(body: bytes, status: int) -> Json:
+    """The JSON of a good answer. It was counted already, so a broken one is an error and not a reason to ask again."""
+
+    try:
+        return cast(Json, json.loads(body))
+    except ValueError as error:
+        raise PrecioCensoError("The answer of the API is not valid JSON.", "network", status) from error
 
 
 def _refusal(status: int, body: bytes) -> PrecioCensoError:

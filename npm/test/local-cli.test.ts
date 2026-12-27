@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bridge, help, keyFromEnv, type LocalApp } from '../src/local-cli.js';
+import { bridge, help, keyFromEnv, keyProblem, type LocalApp } from '../src/local-cli.js';
 
 const app: LocalApp = {
   name: 'demo-api',
@@ -99,6 +99,40 @@ describe('local MCP bridge', () => {
     expect(written).toEqual([]);
   });
 
+  it('drops a call that is cancelled before it is sent', async () => {
+    const cancel = line({ jsonrpc: '2.0', method: 'notifications/cancelled', params: { requestId: 1 } });
+    const { written, calls } = await run([line(call(1)) + cancel + line(call(2))], (message) =>
+      message.id === undefined ? new Response(null, { status: 202 }) : json({ jsonrpc: '2.0', id: message.id, result: {} }),
+    );
+    expect(calls.map((c) => c.message.id ?? c.message.method)).toEqual(['notifications/cancelled', 2]);
+    expect(written.map((m) => m.id)).toEqual([2]);
+  });
+
+  it('does not wait for a server that keeps the stream open after its answer', async () => {
+    let closed = false;
+    const body = new ReadableStream<Uint8Array>({
+      start: (stream) => stream.enqueue(new TextEncoder().encode(`data: ${JSON.stringify({ jsonrpc: '2.0', id: 1, result: {} })}\n\n`)),
+      cancel: () => {
+        closed = true;
+      },
+    });
+    const { written } = await run([line(call(1))], () => new Response(body, { headers: { 'content-type': 'text/event-stream' } }));
+    expect(written.map((m) => m.id)).toEqual([1]);
+    expect(closed).toBe(true);
+  });
+
+  it('answers with an error when the server sends something else', async () => {
+    const { written } = await run([line(call(1))], () => json({ status: 'maintenance' }));
+    expect(written).toHaveLength(1);
+    expect(written[0]).toMatchObject({ id: 1, error: { code: -32000 } });
+  });
+
+  it('reports a list with something that is not a message and goes on', async () => {
+    const { written } = await run(['[null]\n', line(call(2))], (m) => json({ jsonrpc: '2.0', id: m.id, result: {} }));
+    expect(written[0].error.code).toBe(-32700);
+    expect(written[1].id).toBe(2);
+  });
+
   it('reports a line that is not JSON and goes on', async () => {
     const { written } = await run(['nope\n\n', line(call(2))], (m) => json({ jsonrpc: '2.0', id: m.id, result: {} }));
     expect(written[0].error.code).toBe(-32700);
@@ -110,6 +144,15 @@ describe('command line', () => {
   it('reads the key from the first variable that has one', () => {
     expect(keyFromEnv(app, { DEMO_KEY: ' ', OLD_DEMO_KEY: ' old\n' })).toBe('old');
     expect(keyFromEnv(app, {})).toBeUndefined();
+  });
+
+  it('refuses a key that was pasted badly, without showing it', () => {
+    expect(keyProblem(app, 'rc_abc-123')).toBeUndefined();
+    expect(keyProblem(app, undefined)).toBeUndefined();
+    for (const key of ['secret\nsecond', 'secret two', 'secret\u200b']) {
+      expect(keyProblem(app, key)).toContain('DEMO_KEY');
+      expect(keyProblem(app, key)).not.toContain('secret');
+    }
   });
 
   it('says how to start it and where to get a key', () => {

@@ -88,6 +88,22 @@ describe('requests', () => {
     expect(calls).toHaveLength(1);
   });
 
+  it('are not repeated when a good answer arrives broken, because it was counted', async () => {
+    const { api, calls } = client([new Response('{"topics": [')]);
+    await expect(api.topics()).rejects.toMatchObject({ code: 'network', status: 200 });
+    expect(calls).toHaveLength(1);
+  });
+
+  it('never follow a redirect with the key', async () => {
+    const seen: RequestInit[] = [];
+    const fetch = async (_url: string, init: RequestInit) => {
+      seen.push(init);
+      return json({});
+    };
+    await client([], { fetch }).api.topics();
+    expect(seen[0]?.redirect).toBe('error');
+  });
+
   it('survive an answer that is not from the API', async () => {
     const { api } = client([new Response('<html>', { status: 403 })]);
     await expect(api.topics()).rejects.toMatchObject({ status: 403, message: 'HTTP 403' });
