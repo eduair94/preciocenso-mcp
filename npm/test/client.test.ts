@@ -94,6 +94,13 @@ describe('requests', () => {
     expect(calls).toHaveLength(1);
   });
 
+  it('are not repeated when a good answer is cut on the way', async () => {
+    const cut = () => new ReadableStream({ start: (stream) => stream.error(new Error('socket closed')) });
+    const good = client([new Response(cut())]);
+    await expect(good.api.topics()).rejects.toMatchObject({ code: 'network', status: 200 });
+    expect(good.calls).toHaveLength(1);
+  });
+
   it('never follow a redirect with the key', async () => {
     const seen: RequestInit[] = [];
     const fetch = async (_url: string, init: RequestInit) => {

@@ -190,7 +190,8 @@ class PrecioCenso:
                 status, headers, body = self._send(url, self._headers, self._timeout)
             except (OSError, http.client.HTTPException) as error:
                 timed_out = isinstance(getattr(error, "reason", error), TimeoutError)
-                if last or timed_out:
+                # An answer that breaks on the way was counted already: asking again would count twice.
+                if last or timed_out or isinstance(error, http.client.IncompleteRead):
                     raise PrecioCensoError(f"Could not reach the API: {error}", "network") from error
             else:
                 if "x-requests-left" in headers:

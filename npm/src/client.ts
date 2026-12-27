@@ -134,7 +134,11 @@ export class PrecioCenso {
       let wait = 500 * 2 ** attempt;
       try {
         const response = await this.#ask(url.toString(), options.signal);
-        const text = await response.text();
+        const text = await response.text().catch((cause: unknown) => {
+          // A good answer that breaks on the way was counted already: asking again would count twice.
+          if (!response.ok || options.signal?.aborted) throw cause;
+          throw new PrecioCensoError('The answer of the API broke on the way.', 'network', response.status, { cause });
+        });
         const left = response.headers.get('x-requests-left');
         if (left !== null) this.requestsLeft = Number(left);
         if (response.ok) return parsed(text) as T;

@@ -96,6 +96,13 @@ def test_a_connection_that_breaks_is_asked_again() -> None:
     assert len(calls) == 3
 
 
+def test_an_answer_cut_on_the_way_is_not_asked_again() -> None:
+    api, calls = client(http.client.IncompleteRead(b"half"))
+    with pytest.raises(PrecioCensoError) as caught:
+        api.topics()
+    assert (caught.value.code, len(calls)) == ("network", 1)
+
+
 def test_a_broken_good_answer_is_not_asked_again() -> None:
     api, calls = client((200, {}, b'{"topics": ['))
     with pytest.raises(PrecioCensoError, match="not valid JSON"):
