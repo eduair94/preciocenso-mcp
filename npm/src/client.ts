@@ -145,7 +145,10 @@ export class PrecioCenso {
       let wait = 500 * 2 ** attempt;
       let status: number | undefined;
       try {
-        const response = await this.#ask(url.toString(), options.signal ? anySignal(options.signal, timeout) : timeout);
+        const response = await this.#ask(
+          url.toString(),
+          options.signal ? AbortSignal.any([options.signal, timeout]) : timeout,
+        );
         status = response.status;
         const text = await response.text();
         const left = response.headers.get('x-requests-left');
@@ -158,7 +161,7 @@ export class PrecioCenso {
         if (seconds >= 0) wait = Math.min(seconds, 60) * 1000;
       } catch (cause) {
         if (cause instanceof PrecioCensoError || options.signal?.aborted) throw cause;
-        // Asked of the signal and not of the error, which has another name before Node 18.13.
+        // Asked of the signal and not of the error, whose name depends on the `fetch` in use.
         if (timeout.aborted)
           throw new PrecioCensoError(`No answer in ${this.#timeoutMs} ms`, 'timeout', status, { cause });
         // Once the request left, the API may have counted it: asking again would count twice.
@@ -215,20 +218,6 @@ function refusal(status: number, text: string): PrecioCensoError {
     // Not our JSON: a proxy on the way answered.
   }
   return new PrecioCensoError(`HTTP ${status}`, 'http', status);
-}
-
-/** `AbortSignal.any`, which Node 18 does not have. */
-function anySignal(...signals: AbortSignal[]): AbortSignal {
-  const controller = new AbortController();
-  for (const signal of signals) {
-    if (signal.aborted) controller.abort(signal.reason);
-    else
-      signal.addEventListener('abort', () => controller.abort(signal.reason), {
-        once: true,
-        signal: controller.signal,
-      });
-  }
-  return controller.signal;
 }
 
 function sleep(ms: number, signal?: AbortSignal): Promise<void> {

@@ -88,7 +88,7 @@ console.log(history.assessment.verdict, history.lowest, api.requestsLeft);
 `catalog_product_id`; `id` is the listing of one seller.
 
 A refused request throws `PrecioCensoError` with `code`, `status` and the reason in `message`. When the API is busy the client
-waits and asks again, twice at most; `new PrecioCenso({ retries: 0 })` turns that off. Node 18 or later.
+waits and asks again, twice at most; `new PrecioCenso({ retries: 0 })` turns that off. Node 22 or later.
 
 Do not put your key in the code of a web page: everyone who opens it can read the key.
 
