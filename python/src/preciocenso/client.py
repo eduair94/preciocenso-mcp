@@ -54,7 +54,11 @@ def _send(url: str, headers: Mapping[str, str], timeout: float) -> Answer:
     request = urllib.request.Request(url, headers=dict(headers))
     try:
         with urllib.request.build_opener(_SameHostOnly).open(request, timeout=timeout) as response:
-            return response.status, _lower(response.headers), response.read()
+            try:
+                return response.status, _lower(response.headers), response.read()
+            except (OSError, http.client.HTTPException) as error:
+                # It was counted already: asking again would count twice.
+                raise PrecioCensoError("The answer of the API broke on the way.", "network", response.status) from error
     except urllib.error.HTTPError as error:
         with error:
             return error.code, _lower(error.headers), error.read()
@@ -190,8 +194,7 @@ class PrecioCenso:
                 status, headers, body = self._send(url, self._headers, self._timeout)
             except (OSError, http.client.HTTPException) as error:
                 timed_out = isinstance(getattr(error, "reason", error), TimeoutError)
-                # An answer that breaks on the way was counted already: asking again would count twice.
-                if last or timed_out or isinstance(error, http.client.IncompleteRead):
+                if last or timed_out:
                     raise PrecioCensoError(f"Could not reach the API: {error}", "network") from error
             else:
                 if "x-requests-left" in headers:

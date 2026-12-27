@@ -101,6 +101,16 @@ describe('requests', () => {
     expect(good.calls).toHaveLength(1);
   });
 
+  it('say that the time ran out also when half of the answer arrived', async () => {
+    const fetch = async (_url: string, init: RequestInit) =>
+      new Response(
+        new ReadableStream({
+          start: (stream) => init.signal?.addEventListener('abort', () => stream.error(init.signal?.reason)),
+        }),
+      );
+    await expect(client([], { fetch, timeoutMs: 20 }).api.topics()).rejects.toMatchObject({ code: 'timeout' });
+  });
+
   it('never follow a redirect with the key', async () => {
     const seen: RequestInit[] = [];
     const fetch = async (_url: string, init: RequestInit) => {

@@ -4,7 +4,9 @@ import http.client
 import json
 import pathlib
 import re
+import threading
 import urllib.error
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from typing import Any, Dict, List, Mapping, Tuple
 
 import pytest
@@ -97,10 +99,28 @@ def test_a_connection_that_breaks_is_asked_again() -> None:
 
 
 def test_an_answer_cut_on_the_way_is_not_asked_again() -> None:
-    api, calls = client(http.client.IncompleteRead(b"half"))
-    with pytest.raises(PrecioCensoError) as caught:
-        api.topics()
-    assert (caught.value.code, len(calls)) == ("network", 1)
+    asked = []
+
+    class Half(BaseHTTPRequestHandler):
+        def do_GET(self) -> None:
+            asked.append(self.path)
+            self.send_response(200)
+            self.send_header("content-length", "100")
+            self.end_headers()
+            self.wfile.write(b'{"topics"')
+
+        def log_message(self, *args: Any) -> None:
+            pass
+
+    server = HTTPServer(("127.0.0.1", 0), Half)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        with pytest.raises(PrecioCensoError, match="broke on the way") as caught:
+            PrecioCenso("test-key", base_url=f"http://127.0.0.1:{server.server_port}").topics()
+    finally:
+        server.shutdown()
+        server.server_close()
+    assert (caught.value.code, caught.value.status, len(asked)) == ("network", 200, 1)
 
 
 def test_a_broken_good_answer_is_not_asked_again() -> None:
