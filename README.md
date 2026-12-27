@@ -29,7 +29,8 @@ The address is `https://mercadolibre-api.checkleaked.cc/mcp` (Streamable HTTP).
 request header `x-api-key` with your key.
 
 **ChatGPT**: open [chatgpt.com/plugins](https://chatgpt.com/plugins), press the plus button, Add custom MCP server, paste the
-address and choose No authentication. It works as it does without a key, because ChatGPT cannot send one.
+address and choose OAuth. A PrecioCenso page opens: put your key in and allow ChatGPT, which never sees the key. To use it
+without a key, choose No authentication.
 
 Cursor (`~/.cursor/mcp.json`):
 
