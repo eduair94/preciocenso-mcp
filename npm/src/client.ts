@@ -14,7 +14,7 @@ import type {
 } from './types.js';
 
 export const BASE_URL = 'https://mercadolibre-api.checkleaked.cc';
-export const VERSION = '1.0.0';
+export const VERSION = '1.0.1';
 
 type Fetch = (url: string, init: RequestInit) => Promise<Response>;
 type Query = Record<string, string | number | boolean | undefined>;
