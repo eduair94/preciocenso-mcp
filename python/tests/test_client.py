@@ -4,6 +4,7 @@ import http.client
 import json
 import pathlib
 import re
+import socket
 import threading
 import urllib.error
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -92,6 +93,14 @@ def test_nobody_answers() -> None:
     assert (caught.value.code, len(calls)) == ("network", 3)
 
 
+def test_a_request_that_takes_too_long_is_not_asked_again() -> None:
+    for error in (socket.timeout("timed out"), urllib.error.URLError(socket.timeout("timed out"))):
+        api, calls = client(error)
+        with pytest.raises(PrecioCensoError):
+            api.topics()
+        assert len(calls) == 1
+
+
 def test_a_connection_that_breaks_is_asked_again() -> None:
     api, calls = client(http.client.RemoteDisconnected("closed"), http.client.BadStatusLine("?"), answer({"a": 1}))
     assert api.topics() == {"a": 1}
@@ -141,6 +150,12 @@ def test_product_ids() -> None:
     assert product_id(" mla27172667 ") == "MLA27172667"
     with pytest.raises(PrecioCensoError):
         product_id("https://www.mercadolibre.com.ar/ofertas")
+
+
+def test_a_key_pasted_badly_is_refused_without_showing_it() -> None:
+    with pytest.raises(PrecioCensoError, match="^The key has a space") as caught:
+        PrecioCenso("secret\nsecond")
+    assert "secret" not in str(caught.value)
 
 
 def test_the_key_comes_from_the_environment(monkeypatch: pytest.MonkeyPatch) -> None:

@@ -67,6 +67,13 @@ export class PrecioCenso {
         'config',
       );
     }
+    if (!/^[\x21-\x7e]+$/.test(key)) {
+      // Sent as it is, the error of `fetch` would show it.
+      throw new PrecioCensoError(
+        'The key has a space, a line break or another character that keys do not have.',
+        'config',
+      );
+    }
     this.#key = key;
     this.#baseUrl = (options.baseUrl ?? BASE_URL).replace(/\/+$/, '');
     this.#timeoutMs = options.timeoutMs ?? 60_000;

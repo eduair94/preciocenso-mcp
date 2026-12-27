@@ -4,7 +4,7 @@
     uvx <package> usage [days] balance and usage of your key; free, it does not use a request
 
 The tools live in the hosted server, so a new one shows up here without an update of this package.
-This file is the same in every CheckLeaked, ReviewCensus and PrecioCenso client: what differs is in ``cli.py``.
+This file is the same in every client package: what differs is in ``cli.py``.
 Standard library only.
 """
 

@@ -48,7 +48,7 @@ Issues = "https://github.com/eduair94/preciocenso-mcp/issues"
 packages = ["src/preciocenso"]
 
 [tool.hatch.build.targets.sdist]
-include = ["src", "tests", "README.md", "LICENSE"]
+include = ["/src", "/tests", "/README.md", "/LICENSE"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

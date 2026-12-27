@@ -69,4 +69,4 @@ class KeyUsage(TypedDict, total=False):
     #: ``None`` when it cannot be read at this moment.
     usage: Optional[KeyUsagePeriod]
     #: Page where a person sees the same.
-    panel: str
+    panel: Optional[str]

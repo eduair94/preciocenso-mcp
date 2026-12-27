@@ -133,6 +133,10 @@ it('reads the id of an address and refuses one without it', () => {
   expect(() => productId('https://www.mercadolibre.com.ar/ofertas')).toThrow(PrecioCensoError);
 });
 
+it('refuses a key that was pasted badly, without showing it', () => {
+  expect(() => new PrecioCenso({ apiKey: 'secret\nsecond' })).toThrow(/^The key has a space/);
+});
+
 it('takes the key from the environment, and says where to get one', () => {
   vi.stubEnv('PRECIOCENSO_KEY', '');
   expect(() => new PrecioCenso()).toThrow('start?plan=trial');

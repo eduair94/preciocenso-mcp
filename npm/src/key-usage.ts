@@ -35,5 +35,5 @@ export interface KeyUsage {
     refused?: { too_fast?: number; used_up?: number; ended?: number };
   } | null;
   /** Page where a person sees the same. */
-  panel?: string;
+  panel?: string | null;
 }

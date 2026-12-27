@@ -6,6 +6,7 @@ import http.client
 import json
 import os
 import re
+import socket
 import time
 import urllib.error
 import urllib.request
@@ -90,6 +91,11 @@ class PrecioCenso:
                 "Set PRECIOCENSO_KEY or pass api_key. "
                 "Free trial key: https://mercadolibre.checkleaked.cc/en/start?plan=trial",
                 "config",
+            )
+        if not re.match(r"[\x21-\x7e]+\Z", key):
+            # Sent as it is, the error of the standard library would show it.
+            raise PrecioCensoError(
+                "The key has a space, a line break or another character that keys do not have.", "config"
             )
         self._headers = {
             "accept": "application/json",
@@ -193,7 +199,8 @@ class PrecioCenso:
             try:
                 status, headers, body = self._send(url, self._headers, self._timeout)
             except (OSError, http.client.HTTPException) as error:
-                timed_out = isinstance(getattr(error, "reason", error), TimeoutError)
+                # Before Python 3.10 a socket that waits too long has an error of its own.
+                timed_out = isinstance(getattr(error, "reason", error), (TimeoutError, socket.timeout))
                 if last or timed_out:
                     raise PrecioCensoError(f"Could not reach the API: {error}", "network") from error
             else:
