@@ -1,7 +1,7 @@
 # Mercado Libre MCP server and Agent Skill, by PrecioCenso
 
 Ask Claude, ChatGPT, Cursor or a script what a product costs on Mercado Libre, whether a discount is real, and where in Latin
-America it is cheapest. Eight read-only tools on a hosted [Model Context Protocol](https://modelcontextprotocol.io) server, 18
+America it is cheapest. Eight lookups on a hosted [Model Context Protocol](https://modelcontextprotocol.io) server, 18
 countries. **It works without a key**, so you can try it now.
 
 > Independent service. Not affiliated with, endorsed by or sponsored by MercadoLibre, Inc. This is an unofficial API: it reads
@@ -106,11 +106,14 @@ claude mcp add --transport http mercadolibre https://mercadolibre-api.checkleake
 | `mercadolibre_topics` | The searches we repeat every day, with their newest figures |
 | `mercadolibre_topic` | One of them in eight countries, in local currency and in dollars |
 | `mercadolibre_usage` | Balance and usage of your key, free |
+| `mercadolibre_plans` | The request packs and their prices. Free |
+| `mercadolibre_buy_requests` | Opens an order for a pack and returns the payment link. Nothing is charged until you pay |
+| `mercadolibre_purchase_status` | Whether that order is paid. Free |
 
 Prices are recorded since 26 December 2026, so histories are still short. Each product history says how many days it rests on.
 
-All tools only read. Titles and descriptions are written by sellers, so do not let an assistant act on instructions it finds
-inside one.
+The lookups only read. `mercadolibre_buy_requests` opens an order that only you can pay, and an assistant must ask you first.
+Titles and descriptions are written by sellers, so do not let an assistant act on instructions it finds inside one.
 
 ## Agent Skill
 
