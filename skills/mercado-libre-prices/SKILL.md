@@ -69,7 +69,8 @@ Chile, Peru and Colombia only: `country` is CL, PE or CO.
 **Product id** is the number after `/product/` in the address: `153875263`. In a search result it is `product_id`. Two sizes or
 colours can have two prices: `falabella_price_history` takes a `sku`.
 
-`category` and `collection`, as `falabella_menu` and `falabella_categories` give them, go in `falabella_search` as they are.
+`category`, `collection` and `filters`, as `falabella_menu` and `falabella_categories` give them, go in `falabella_search` as they are.
+Pass the `filters` of an entry too: without them, "Size M" and "Size L" open the same list.
 
 **Two prices.** `card_price` is only for people who pay with the card of the shop. Compare `price`, and name the other one apart.
 
