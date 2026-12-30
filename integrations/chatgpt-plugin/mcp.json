@@ -1,0 +1,24 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "preciocenso": {
+      "type": "streamable-http",
+      "url": "https://mercadolibre-api.checkleaked.cc/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "mixed",
+            "client": {
+              "mode": "cimd"
+            },
+            "authorizationUrl": "https://mercadolibre.checkleaked.cc/oauth/authorize",
+            "tokenUrl": "https://mercadolibre.checkleaked.cc/oauth/token",
+            "baseScopes": [
+              "read"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

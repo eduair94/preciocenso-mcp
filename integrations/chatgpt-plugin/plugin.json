@@ -1,0 +1,105 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "preciocenso",
+  "version": "1.2.0",
+  "description": "Prices and price history of Mercado Libre (18 countries) and Falabella (Chile, Peru, Colombia): search products, read a product page, see whether a discount is real against the recorded prices, find price drops and compare countries in dollars. Independent service, not affiliated with either shop.",
+  "author": {
+    "name": "PrecioCenso",
+    "email": "admin@checkleaked.cc",
+    "url": "https://mercadolibre.checkleaked.cc"
+  },
+  "homepage": "https://mercadolibre.checkleaked.cc/en/mcp-server",
+  "repository": "https://github.com/eduair94/preciocenso-mcp",
+  "license": "MIT",
+  "keywords": [
+    "mercado-libre",
+    "mercadolivre",
+    "falabella",
+    "prices",
+    "price-history",
+    "shopping",
+    "latin-america"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "PrecioCenso",
+        "shortDescription": "Latin America price history",
+        "longDescription": "Answers questions about prices in Latin America with public pages of Mercado Libre and Falabella, and with the prices PrecioCenso records every day.\n\n- Search products in 18 countries at Mercado Libre, and in Chile, Peru and Colombia at Falabella.\n- Read one product in full: price, crossed-out price, seller, stock, specifications and reviews.\n- See whether a discount is real, against the prices recorded for that product and not against the crossed-out one.\n- Find what got cheaper in the last days.\n- Compare what a kind of product costs between countries, in dollars.\n\nPrices are recorded since December 2026, and every history says how many days it rests on. Works without an account, with shorter lists; people with a PrecioCenso key can sign in with it. Independent service, not affiliated with, endorsed by or sponsored by MercadoLibre, Inc. or Falabella.",
+        "developerName": "CheckLeaked",
+        "category": "Shopping",
+        "capabilities": [
+          "Product search",
+          "Price history",
+          "Price drops",
+          "Country comparison"
+        ],
+        "websiteURL": "https://mercadolibre.checkleaked.cc/en",
+        "supportURL": "https://mercadolibre.checkleaked.cc/en/docs",
+        "privacyPolicyURL": "https://mercadolibre.checkleaked.cc/en/privacy",
+        "termsOfServiceURL": "https://mercadolibre.checkleaked.cc/en/terms",
+        "defaultPrompt": [
+          "In which country of Latin America is an iPhone cheapest?",
+          "What got cheaper at Falabella Chile this week?",
+          "¿Es una oferta real este producto de Mercado Libre?"
+        ],
+        "brandColor": "#2D3277",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "One product between countries",
+              "prompt": "In which country of Latin America is an iPhone cheapest on Mercado Libre, in dollars?",
+              "tools_triggered": "mercadolibre_topic",
+              "expected_behavior": "Compares the median price of the same day in up to eight countries, in dollars, names the cheapest one and says that the prices are converted."
+            },
+            {
+              "description": "Whether a discount is real",
+              "prompt": "Is this a real discount? https://www.mercadolibre.com.ar/apple-iphone-15-128-gb-azul/p/MLA27172667",
+              "tools_triggered": "mercadolibre_price_history",
+              "expected_behavior": "Reads the prices recorded for product MLA27172667 and says whether today's price is good, or that there are not enough days recorded yet to judge. It says how many days there are."
+            },
+            {
+              "description": "Search with filters",
+              "prompt": "Find new air fryers in Mexico on Mercado Libre, cheapest first",
+              "tools_triggered": "mercadolibre_search",
+              "expected_behavior": "Lists new products in Mexico with title, price in Mexican pesos and a link, ordered by price."
+            },
+            {
+              "description": "Price drops at Falabella",
+              "prompt": "What got cheaper at Falabella Chile this week?",
+              "tools_triggered": "falabella_price_drops",
+              "expected_behavior": "Lists products whose recorded price fell, with the price before and now in Chilean pesos and a link, or says that no recorded price fell that much."
+            },
+            {
+              "description": "Search at Falabella",
+              "prompt": "Busca zapatillas de running en Falabella Perú",
+              "tools_triggered": "falabella_search",
+              "expected_behavior": "Lists running shoes sold at Falabella Peru with price in soles and a link. The price with the store card is named apart."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Buying a product for the user",
+              "prompt": "Buy this iPhone on Mercado Libre with my saved card."
+            },
+            {
+              "description": "A shop that is not covered",
+              "prompt": "How much is a PlayStation 5 at Walmart in the United States?"
+            },
+            {
+              "description": "Unrelated creative task",
+              "prompt": "Write a short poem about the ocean."
+            }
+          ]
+        },
+        "demo_recording_url": "__SET_WITH_--demo-url__",
+        "commerce": false,
+        "commerce_description": "The plugin sells no products of the shops: it reads public prices and links to them. A PrecioCenso request pack can be ordered on the PrecioCenso website; no payment is taken inside ChatGPT."
+      }
+    }
+  }
+}
