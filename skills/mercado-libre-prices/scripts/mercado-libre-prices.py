@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mercado Libre products and price history (PrecioCenso) from the command line. Python 3.8+, standard library only.
+"""Mercado Libre and Falabella products and price history (PrecioCenso) from the command line. Python 3.8+, standard library only.
 
   mercado-libre-prices.py tools                      list the tools and their arguments (free)
   mercado-libre-prices.py call TOOL name=value ...   run one tool, print its JSON answer
@@ -17,7 +17,7 @@ import urllib.request
 URL = "https://mercadolibre-api.checkleaked.cc/mcp"
 KEY_ENV = "PRECIOCENSO_KEY"
 KEY_HELP = "Free trial key: https://mercadolibre.checkleaked.cc/en/start?plan=trial"
-AGENT = "mercado-libre-prices-skill/1.1.0"
+AGENT = "mercado-libre-prices-skill/1.2.0"
 KEY_REQUIRED = False
 
 

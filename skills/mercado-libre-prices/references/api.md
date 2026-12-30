@@ -15,11 +15,27 @@ are GET. OpenAPI file: <https://mercadolibre-api.checkleaked.cc/openapi.json>. I
 | `mercadolibre_price_drops` | `/v1/price-drops?country=&days=&min_percent=&kind=&limit=&page=` |
 | `mercadolibre_topics` | `/v1/topics` |
 | `mercadolibre_topic` | `/v1/topics/{id}?days=` |
+| `falabella_search` | `/v1/falabella/search?q=&country=&limit=&page=&sort=&min_price=&max_price=&free_shipping=&category=&collection=&filters=` |
+| `falabella_product` | `/v1/falabella/products/{id}?country=&include=` |
+| `falabella_price_history` | `/v1/falabella/products/{id}/history?country=&sku=` |
+| `falabella_search_history` | `/v1/falabella/search/history?q=&country=&days=` |
+| `falabella_reviews` | `/v1/falabella/products/{id}/reviews?country=&sort=&limit=&page=` |
+| `falabella_stores` | `/v1/falabella/products/{id}/stores?country=&latitude=&longitude=` |
+| `falabella_recommendations` | `/v1/falabella/products/{id}/recommendations?country=` |
+| `falabella_sponsored` | `/v1/falabella/products/{id}/sponsored?country=` |
+| `falabella_price_drops` | `/v1/falabella/price-drops?country=&days=&min_percent=&limit=&page=` |
+| `falabella_topics` | `/v1/falabella/topics` |
+| `falabella_topic` | `/v1/falabella/topics/{id}?days=` |
+| `falabella_menu` | `/v1/falabella/menu?country=&q=&limit=` |
+| `falabella_categories` | `/v1/falabella/categories?country=&q=&limit=` |
+| `falabella_suggestions` | `/v1/falabella/suggestions?q=&country=` |
+| `falabella_countries` | `/v1/falabella/countries` |
 
-- `sort`: `relevance`, `price_asc`, `price_desc`. `condition`: `new`, `used`, `refurbished`.
+- `sort`: `relevance`, `price_asc`, `price_desc`, and `rating` at Falabella. `condition`: `new`, `used`, `refurbished`.
 - `include`: any of `product,specs,description,reviews,sellers,category`.
 - `kind`: `product` for product pages, `listing` for single listings.
-- `category`: an id from `available_filters` of a search answer.
+- `category`: an id from `available_filters` of a Mercado Libre search, or from `falabella_menu` and `falabella_categories`.
+- `filters` (Falabella): a JSON object, copied from `facets[].values[].filter` of a search.
 
 ```bash
 curl "https://mercadolibre-api.checkleaked.cc/v1/search?q=air%20fryer&country=MX" -H "x-api-key: $PRECIOCENSO_KEY"
@@ -61,7 +77,7 @@ Refusals look like `{"error":{"code":"key","message":"..."}}`, except those of t
 | 401 | The key is missing, wrong or has ended | no |
 | 404 | Nothing under that id or search, or not enough prices yet | yes |
 | 429 | Too fast, or the pack is used up | no |
-| 503 | Mercado Libre or the service did not answer; wait and ask again | no |
+| 503 | The shop or the service did not answer; wait and ask again | no |
 
 ## Recipes
 
@@ -74,6 +90,9 @@ rests on.
 
 **Where is it cheapest?** `mercadolibre_topic` when the product is a topic. Order the countries by `median_usd` of the same
 date. Taxes, shipping and customs are not in the price: say so.
+
+**Mercado Libre or Falabella?** `mercadolibre_topic` and `falabella_topic` with the same id: compare `median_usd` of the same country and
+date. For one model, search both shops with the same words and compare only the results that are that model.
 
 **What got cheaper today?** `mercadolibre_price_drops country=MX days=2 min_percent=15`. An empty list means that no
 recorded price fell that much, not that there are no offers.

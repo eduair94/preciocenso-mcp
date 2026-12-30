@@ -1,29 +1,56 @@
-# Mercado Libre MCP server and Agent Skill, by PrecioCenso
+# Mercado Libre and Falabella MCP server and Agent Skill, by PrecioCenso
 
-Ask Claude, ChatGPT, Cursor or a script what a product costs on Mercado Libre, whether a discount is real, and where in Latin
-America it is cheapest. Eight lookups on a hosted [Model Context Protocol](https://modelcontextprotocol.io) server, 18
-countries. **It works without a key**, so you can try it now.
+Ask Claude, ChatGPT, Codex, Cursor or a script what a product costs on Mercado Libre or Falabella, whether a discount is real, and
+where in Latin America it is cheapest. A hosted [Model Context Protocol](https://modelcontextprotocol.io) server: Mercado Libre in 18
+countries, Falabella in Chile, Peru and Colombia. **It works without a key**, so you can try it now.
 
-> Independent service. Not affiliated with, endorsed by or sponsored by MercadoLibre, Inc. This is an unofficial API: it reads
-> public Mercado Libre pages. Mercado Libre and Mercado Livre are trademarks of their owner, named here only to describe the
+> Independent service. Not affiliated with, endorsed by or sponsored by MercadoLibre, Inc. or Falabella. This is an unofficial
+> API: it reads public pages. Mercado Libre, Mercado Livre and Falabella are trademarks of their owners, named here only to describe the
 > source of the data.
 
-```bash
-claude mcp add --transport http mercadolibre https://mercadolibre-api.checkleaked.cc/mcp
-```
+## The easy way: paste this into your assistant
+
+In Claude Code, Codex, Cursor, Gemini CLI or Copilot, paste:
+
+> Connect PrecioCenso (Mercado Libre and Falabella prices) to this assistant. Read https://mercadolibre.checkleaked.cc/setup.txt and
+> follow the steps. Ask me for the API key when you need it; if I have none, tell me how to get a free one. At the end, check that it
+> works.
+
+It asks for your key, adds the server to your own settings, installs the skill and tries it. `setup.txt` is short and in plain words:
+read it first if you want to know what it does.
+
+**En español**, pegá esto:
+
+> Conecta PrecioCenso (precios de Mercado Libre y Falabella) a este asistente. Lee https://mercadolibre.checkleaked.cc/setup.txt y sigue
+> los pasos. Pídeme la clave de la API cuando la necesites; si no tengo, dime cómo sacar una gratis. Al final, prueba que funcione.
 
 Then ask:
 
 - "Is this a real discount? https://www.mercadolibre.com.ar/apple-iphone-15-128-gb-azul/p/MLA27172667"
 - "In which country of Latin America is an iPhone cheapest, in dollars?"
 - "I sell air fryers in Mexico. What do they usually cost, and what do the first ten results charge?"
+- "What got cheaper at Falabella Chile this week?"
 
-**En español:** conectá la dirección de arriba a tu asistente y preguntale cuánto sale un producto en Mercado Libre, si una
+**En español:** preguntale cuánto sale un producto en Mercado Libre o en Falabella, si una
 oferta es real o en qué país está más barato. Funciona sin clave. [Guía en español](https://mercadolibre.checkleaked.cc/servidor-mcp).
 
-## Connect it
+## Connect it by hand
 
 The address is `https://mercadolibre-api.checkleaked.cc/mcp` (Streamable HTTP).
+
+Claude Code:
+
+```bash
+claude mcp add --transport http mercadolibre https://mercadolibre-api.checkleaked.cc/mcp
+```
+
+Codex (`~/.codex/config.toml`):
+
+```toml
+[mcp_servers.mercadolibre]
+url = "https://mercadolibre-api.checkleaked.cc/mcp"
+http_headers = { "x-api-key" = "YOUR_KEY" }
+```
 
 **Claude** (web, desktop, phone): Customize, Connectors, add a custom connector, paste the address. For complete lists add a
 request header `x-api-key` with your key.
@@ -113,12 +140,24 @@ Programs without MCP do the same over HTTP: <https://mercadolibre.checkleaked.cc
 | `mercadolibre_price_drops` | Products whose recorded price fell in the last days |
 | `mercadolibre_topics` | The searches we repeat every day, with their newest figures |
 | `mercadolibre_topic` | One of them in eight countries, in local currency and in dollars |
+| `falabella_search` | Products of a search at Falabella: price, price with the store card, discount, rating, seller, filters |
+| `falabella_product` | A whole product page: price, versions with their stock, offers of every seller, specifications, reviews |
+| `falabella_price_history` | Every price we recorded for a product, also by size or colour, and whether today's price is good |
+| `falabella_search_history` | What the products of a search cost, day by day |
+| `falabella_price_drops` | Products whose recorded price fell in the last days |
+| `falabella_topics`, `falabella_topic` | The same daily searches as in Mercado Libre, so both shops can be compared |
+| `falabella_reviews` | Reviews with stars, text and the distribution of all ratings |
+| `falabella_stores` | Stores that have a product for pickup, nearest first |
+| `falabella_menu`, `falabella_categories` | What the site has on its menu today, and every category, with the ids that a search takes |
+| `falabella_suggestions` | What the search box offers for the first letters |
+| `falabella_recommendations`, `falabella_sponsored` | What the page of a product shows beside it, free and paid placements apart |
+| `falabella_countries` | The countries and their currency |
 | `mercadolibre_usage` | Balance and usage of your key, free |
 | `mercadolibre_plans` | The request packs and their prices. Free |
 | `mercadolibre_buy_requests` | Opens an order for a pack and returns the payment link. Nothing is charged until you pay |
 | `mercadolibre_purchase_status` | Whether that order is paid. Free |
 
-Prices are recorded since 26 December 2026, so histories are still short. Each product history says how many days it rests on.
+Prices are recorded since 26 December 2026, and since 30 December 2026 at Falabella, so histories are still short. Each product history says how many days it rests on.
 
 The lookups only read. `mercadolibre_buy_requests` opens an order that only you can pay, and an assistant must ask you first.
 Titles and descriptions are written by sellers, so do not let an assistant act on instructions it finds inside one.

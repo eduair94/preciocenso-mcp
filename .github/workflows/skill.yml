@@ -43,13 +43,14 @@ jobs:
           python - <<'PY'
           import json, re
           live = {tool['name'] for tool in json.load(open('/tmp/tools.json'))}
-          named = set(re.findall(r'`(mercadolibre_[a-z_]+)', open('SKILL.md', encoding='utf-8').read()))
-          assert named and named <= live, named - live
+          named = set(re.findall(r'`((?:mercadolibre|falabella)_[a-z_]+)', open('SKILL.md', encoding='utf-8').read()))
+          assert len(named) > 15 and named <= live, named - live
           PY
       - name: Answers and refusals
         working-directory: skills/mercado-libre-prices
         run: |
           python -I scripts/mercado-libre-prices.py call mercadolibre_topic id=iphone | python -c "import json,sys; assert len(json.load(sys.stdin)['answer']['countries']) >= 6"
+          python -I scripts/mercado-libre-prices.py call falabella_topic id=iphone | python -c "import json,sys; assert len(json.load(sys.stdin)['answer']['countries']) == 3"
           code=0; python -I scripts/mercado-libre-prices.py call mercadolibre_search q=iphone > bad.json || code=$?
           test "$code" = 1 && grep -q 'needs: country' bad.json
           code=0; PRECIOCENSO_KEY=wrong python -I scripts/mercado-libre-prices.py call mercadolibre_topics > bad.json || code=$?
