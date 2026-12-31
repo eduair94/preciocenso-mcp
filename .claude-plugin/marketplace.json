@@ -1,6 +1,6 @@
 {
   "name": "preciocenso",
-  "owner": { "name": "PrecioCenso", "url": "https://mercadolibre.checkleaked.cc" },
+  "owner": { "name": "PrecioCenso", "url": "https://preciocenso.com" },
   "metadata": { "description": "Mercado Libre and Falabella prices for Claude Code. Independent, not affiliated with MercadoLibre, Inc." },
   "plugins": [
     {
@@ -9,7 +9,7 @@
       "description": "Agent Skill: search, product data and price history of Mercado Libre (18 countries) and Falabella (Chile, Peru, Colombia) through the unofficial PrecioCenso API.",
       "version": "1.2.0",
       "category": "productivity",
-      "homepage": "https://mercadolibre.checkleaked.cc/en/mcp-server"
+      "homepage": "https://preciocenso.com/en/mcp-server"
     }
   ]
 }

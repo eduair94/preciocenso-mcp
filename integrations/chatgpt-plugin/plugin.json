@@ -6,9 +6,9 @@
   "author": {
     "name": "PrecioCenso",
     "email": "admin@checkleaked.cc",
-    "url": "https://mercadolibre.checkleaked.cc"
+    "url": "https://preciocenso.com"
   },
-  "homepage": "https://mercadolibre.checkleaked.cc/en/mcp-server",
+  "homepage": "https://preciocenso.com/en/mcp-server",
   "repository": "https://github.com/eduair94/preciocenso-mcp",
   "license": "MIT",
   "keywords": [
@@ -34,10 +34,10 @@
           "Price drops",
           "Country comparison"
         ],
-        "websiteURL": "https://mercadolibre.checkleaked.cc/en",
-        "supportURL": "https://mercadolibre.checkleaked.cc/en/docs",
-        "privacyPolicyURL": "https://mercadolibre.checkleaked.cc/en/privacy",
-        "termsOfServiceURL": "https://mercadolibre.checkleaked.cc/en/terms",
+        "websiteURL": "https://preciocenso.com/en",
+        "supportURL": "https://preciocenso.com/en/docs",
+        "privacyPolicyURL": "https://preciocenso.com/en/privacy",
+        "termsOfServiceURL": "https://preciocenso.com/en/terms",
         "defaultPrompt": [
           "In which country of Latin America is an iPhone cheapest?",
           "What got cheaper at Falabella Chile this week?",

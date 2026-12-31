@@ -15,7 +15,7 @@ import pytest
 from preciocenso import PrecioCenso, PrecioCensoError, __version__, product_id
 from preciocenso import client as client_module
 
-BASE = "https://mercadolibre-api.checkleaked.cc/v1"
+BASE = "https://api.preciocenso.com/v1"
 
 
 def answer(body: Any, status: int = 200, **headers: str) -> Tuple[int, Dict[str, str], bytes]:

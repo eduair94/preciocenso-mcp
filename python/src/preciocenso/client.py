@@ -15,8 +15,8 @@ from urllib.parse import quote, urlencode
 
 from .key_usage import KeyUsage
 
-BASE_URL = "https://mercadolibre-api.checkleaked.cc"
-__version__ = "1.0.1"
+BASE_URL = "https://api.preciocenso.com"
+__version__ = "1.0.2"
 
 Json = Dict[str, Any]
 #: Status, headers with lower case names, and body of an answer.
@@ -89,7 +89,7 @@ class PrecioCenso:
         if not key:
             raise PrecioCensoError(
                 "Set PRECIOCENSO_KEY or pass api_key. "
-                "Free trial key: https://mercadolibre.checkleaked.cc/en/start?plan=trial",
+                "Free trial key: https://preciocenso.com/en/start?plan=trial",
                 "config",
             )
         if not re.match(r"[\x21-\x7e]+\Z", key):

@@ -5,7 +5,7 @@
   mercado-libre-prices.py call TOOL name=value ...   run one tool, print its JSON answer
 
 Exit codes: 0 answered, 2 the service refused the call, 1 usage or network error.
-The key is read from the PRECIOCENSO_KEY environment variable and is only ever sent to mercadolibre-api.checkleaked.cc.
+The key is read from the PRECIOCENSO_KEY environment variable and is only ever sent to api.preciocenso.com.
 """
 import argparse
 import json
@@ -14,9 +14,9 @@ import sys
 import urllib.error
 import urllib.request
 
-URL = "https://mercadolibre-api.checkleaked.cc/mcp"
+URL = "https://api.preciocenso.com/mcp"
 KEY_ENV = "PRECIOCENSO_KEY"
-KEY_HELP = "Free trial key: https://mercadolibre.checkleaked.cc/en/start?plan=trial"
+KEY_HELP = "Free trial key: https://preciocenso.com/en/start?plan=trial"
 AGENT = "mercado-libre-prices-skill/1.2.0"
 KEY_REQUIRED = False
 
@@ -48,7 +48,7 @@ def rpc(method, params, key=None, timeout=90):
     except urllib.error.HTTPError as error:
         raise Refused("HTTP %s: %s" % (error.code, error.read().decode("utf-8", "replace")[:400]))
     except (urllib.error.URLError, OSError) as error:
-        raise ConnectionError("Could not reach mercadolibre-api.checkleaked.cc: %s" % getattr(error, "reason", error))
+        raise ConnectionError("Could not reach api.preciocenso.com: %s" % getattr(error, "reason", error))
     if not text.lstrip().startswith("{"):
         text = "".join(line[5:].strip() for line in text.splitlines() if line.startswith("data:"))
     message = json.loads(text)

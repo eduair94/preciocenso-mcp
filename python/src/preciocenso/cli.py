@@ -13,7 +13,7 @@ APP = LocalApp(
     usage_url=BASE_URL + "/v1/usage",
     key_header="x-api-key",
     key_env=("PRECIOCENSO_KEY",),
-    key_url="https://mercadolibre.checkleaked.cc/en/pricing",
+    key_url="https://preciocenso.com/en/pricing",
 )
 
 

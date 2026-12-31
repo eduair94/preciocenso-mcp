@@ -13,7 +13,7 @@ the sign-in of PrecioCenso for people with a key.
 Before the upload, the owner of the OpenAI organization needs:
 
 1. A verified developer identity and a payment method in the settings of the organization.
-2. To prove the domain: the portal gives a token, and `https://mercadolibre-api.checkleaked.cc/.well-known/openai-apps-challenge` has to
+2. To prove the domain: the portal gives a token, and `https://api.preciocenso.com/.well-known/openai-apps-challenge` has to
    answer it as plain text.
 3. A recording of the test cases, and a demo account for the reviewers.
 4. To read and accept the terms. The review can object to `mercadolibre_buy_requests`, which opens an order for request packs.

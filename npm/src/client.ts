@@ -13,14 +13,14 @@ import type {
   TopicsResponse,
 } from './types.js';
 
-export const BASE_URL = 'https://mercadolibre-api.checkleaked.cc';
-export const VERSION = '1.0.2';
+export const BASE_URL = 'https://api.preciocenso.com';
+export const VERSION = '1.0.3';
 
 type Fetch = (url: string, init: RequestInit) => Promise<Response>;
 type Query = Record<string, string | number | boolean | undefined>;
 
 export interface PrecioCensoOptions {
-  /** Default: the variable PRECIOCENSO_KEY. Free trial key: https://mercadolibre.checkleaked.cc/en/pricing */
+  /** Default: the variable PRECIOCENSO_KEY. Free trial key: https://preciocenso.com/en/pricing */
   apiKey?: string;
   baseUrl?: string;
   /** Longest wait for one answer, in milliseconds. Default 60000: some pages are read at that moment. */
@@ -66,7 +66,7 @@ export class PrecioCenso {
     const key = (options.apiKey ?? globalThis.process?.env?.PRECIOCENSO_KEY ?? '').trim();
     if (!key) {
       throw new PrecioCensoError(
-        'Set PRECIOCENSO_KEY or pass `apiKey`. Free trial key: https://mercadolibre.checkleaked.cc/en/start?plan=trial',
+        'Set PRECIOCENSO_KEY or pass `apiKey`. Free trial key: https://preciocenso.com/en/start?plan=trial',
         'config',
       );
     }

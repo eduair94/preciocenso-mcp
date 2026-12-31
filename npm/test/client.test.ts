@@ -34,7 +34,7 @@ describe('requests', () => {
     await api.topics();
     await api.topic('iphone', { days: 7 });
     await api.usage({ days: 7 });
-    expect(calls.map((call) => call.url.replace('https://mercadolibre-api.checkleaked.cc/v1', ''))).toEqual([
+    expect(calls.map((call) => call.url.replace('https://api.preciocenso.com/v1', ''))).toEqual([
       '/search?q=air+fryer&country=MX&limit=5&free_shipping=true',
       '/products/MLA27172667?include=product%2Creviews',
       '/products/MLA27172667/history',

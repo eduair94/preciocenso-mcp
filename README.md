@@ -12,7 +12,7 @@ countries, Falabella in Chile, Peru and Colombia. **It works without a key**, so
 
 In Claude Code, Codex, Cursor, Gemini CLI or Copilot, paste:
 
-> Connect PrecioCenso (Mercado Libre and Falabella prices) to this assistant. Read https://mercadolibre.checkleaked.cc/setup.txt and
+> Connect PrecioCenso (Mercado Libre and Falabella prices) to this assistant. Read https://preciocenso.com/setup.txt and
 > follow the steps. Ask me for the API key when you need it; if I have none, tell me how to get a free one. At the end, check that it
 > works.
 
@@ -21,7 +21,7 @@ read it first if you want to know what it does.
 
 **En español**, pegá esto:
 
-> Conecta PrecioCenso (precios de Mercado Libre y Falabella) a este asistente. Lee https://mercadolibre.checkleaked.cc/setup.txt y sigue
+> Conecta PrecioCenso (precios de Mercado Libre y Falabella) a este asistente. Lee https://preciocenso.com/setup.txt y sigue
 > los pasos. Pídeme la clave de la API cuando la necesites; si no tengo, dime cómo sacar una gratis. Al final, prueba que funcione.
 
 Then ask:
@@ -32,23 +32,23 @@ Then ask:
 - "What got cheaper at Falabella Chile this week?"
 
 **En español:** preguntale cuánto sale un producto en Mercado Libre o en Falabella, si una
-oferta es real o en qué país está más barato. Funciona sin clave. [Guía en español](https://mercadolibre.checkleaked.cc/servidor-mcp).
+oferta es real o en qué país está más barato. Funciona sin clave. [Guía en español](https://preciocenso.com/servidor-mcp).
 
 ## Connect it by hand
 
-The address is `https://mercadolibre-api.checkleaked.cc/mcp` (Streamable HTTP).
+The address is `https://api.preciocenso.com/mcp` (Streamable HTTP).
 
 Claude Code:
 
 ```bash
-claude mcp add --transport http mercadolibre https://mercadolibre-api.checkleaked.cc/mcp
+claude mcp add --transport http mercadolibre https://api.preciocenso.com/mcp
 ```
 
 Codex (`~/.codex/config.toml`):
 
 ```toml
 [mcp_servers.mercadolibre]
-url = "https://mercadolibre-api.checkleaked.cc/mcp"
+url = "https://api.preciocenso.com/mcp"
 http_headers = { "x-api-key" = "YOUR_KEY" }
 ```
 
@@ -64,7 +64,7 @@ Cursor (`~/.cursor/mcp.json`):
 ```json
 {
   "mcpServers": {
-    "mercadolibre": { "url": "https://mercadolibre-api.checkleaked.cc/mcp" }
+    "mercadolibre": { "url": "https://api.preciocenso.com/mcp" }
   }
 }
 ```
@@ -74,7 +74,7 @@ VS Code (`.vscode/mcp.json`):
 ```json
 {
   "servers": {
-    "mercadolibre": { "type": "http", "url": "https://mercadolibre-api.checkleaked.cc/mcp" }
+    "mercadolibre": { "type": "http", "url": "https://api.preciocenso.com/mcp" }
   }
 }
 ```
@@ -114,11 +114,11 @@ The same packages print the balance of your key (`npx -y preciocenso usage`, fre
 | Limit | 40 requests in 15 minutes, 160 a day | the requests of your pack |
 | REST API | no | yes |
 
-A [trial key](https://mercadolibre.checkleaked.cc/en/start?plan=trial&src=github) gives 100 requests for 7 days, free. See
-[pricing](https://mercadolibre.checkleaked.cc/en/pricing) for more. Send the key in the `x-api-key` header:
+A [trial key](https://preciocenso.com/en/start?plan=trial&src=github) gives 100 requests for 7 days, free. See
+[pricing](https://preciocenso.com/en/pricing) for more. Send the key in the `x-api-key` header:
 
 ```bash
-claude mcp add --transport http mercadolibre https://mercadolibre-api.checkleaked.cc/mcp --header "x-api-key: YOUR_KEY"
+claude mcp add --transport http mercadolibre https://api.preciocenso.com/mcp --header "x-api-key: YOUR_KEY"
 ```
 
 ## Let your assistant buy the requests
@@ -127,7 +127,7 @@ When a task needs more than there is, your assistant can buy a pack and you only
 when you agree it gives you a PayPal or crypto payment page. Once you paid, it goes on with the task in the same conversation:
 no key to copy and nothing to set up again. The key also arrives in your email. Packs are one payment and nothing renews.
 
-Programs without MCP do the same over HTTP: <https://mercadolibre.checkleaked.cc/api/agent> has the packs and the steps.
+Programs without MCP do the same over HTTP: <https://preciocenso.com/api/agent> has the packs and the steps.
 
 ## Tools
 
@@ -172,12 +172,12 @@ how to report what it finds. It is instructions plus one Python file without dep
 | Claude Code | `/plugin marketplace add eduair94/preciocenso-mcp`, then `/plugin install mercado-libre-prices@preciocenso` |
 | Codex, Cursor, Gemini CLI, Copilot | `npx skills add eduair94/preciocenso-mcp` |
 | ChatGPT (Business, Enterprise, Healthcare, Edu) | Skills, Create, Upload from your computer, with the zip of the next row |
-| Claude apps | Upload [mercado-libre-prices-skill.zip](https://github.com/eduair94/preciocenso-mcp/releases/download/skill/mercado-libre-prices-skill.zip) and allow the host `mercadolibre-api.checkleaked.cc` |
+| Claude apps | Upload [mercado-libre-prices-skill.zip](https://github.com/eduair94/preciocenso-mcp/releases/download/skill/mercado-libre-prices-skill.zip) and allow the host `api.preciocenso.com` |
 | A terminal | `python3 skills/mercado-libre-prices/scripts/mercado-libre-prices.py call mercadolibre_topic id=iphone` |
 
 ## Links
 
-[Website](https://mercadolibre.checkleaked.cc/en) · [REST documentation](https://mercadolibre.checkleaked.cc/en/docs) ·
-[OpenAPI file](https://mercadolibre-api.checkleaked.cc/openapi.json) · admin@checkleaked.cc
+[Website](https://preciocenso.com/en) · [REST documentation](https://preciocenso.com/en/docs) ·
+[OpenAPI file](https://api.preciocenso.com/openapi.json) · admin@checkleaked.cc
 
 This repository holds the documentation, the manifests and the skill (MIT). The server is a hosted service and its code is not here.

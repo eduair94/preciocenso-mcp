@@ -3,7 +3,7 @@
   "mcpServers": {
     "preciocenso": {
       "type": "streamable-http",
-      "url": "https://mercadolibre-api.checkleaked.cc/mcp",
+      "url": "https://api.preciocenso.com/mcp",
       "extensions": {
         "com.openai": {
           "auth": {
@@ -11,8 +11,8 @@
             "client": {
               "mode": "cimd"
             },
-            "authorizationUrl": "https://mercadolibre.checkleaked.cc/oauth/authorize",
-            "tokenUrl": "https://mercadolibre.checkleaked.cc/oauth/token",
+            "authorizationUrl": "https://preciocenso.com/oauth/authorize",
+            "tokenUrl": "https://preciocenso.com/oauth/token",
             "baseScopes": [
               "read"
             ]

@@ -2,12 +2,12 @@
 name: mercado-libre-prices
 description: Search Mercado Libre (18 Latin American countries) and Falabella (Chile, Peru, Colombia), read a product's price, seller, stock and reviews, see its recorded price history, find price drops, and compare prices between countries and between both shops, through the unofficial PrecioCenso API. Use when the user asks "how much is this on Mercado Libre?", "is this a real discount?", "where is an iPhone cheapest?", pastes a mercadolibre, mercadolivre or falabella link, wants to price a product to sell, watch a competitor, find a store with stock, or needs this data in a script. Also for "cuánto sale en Mercado Libre", "precio en Falabella", "historial de precios", "¿es una oferta real?", "a cuánto lo vendo", "quanto custa no Mercado Livre", "histórico de preços". Works without a key, with shortened lists.
 license: MIT
-compatibility: Needs Python 3.8+ (standard library only) and outbound HTTPS to mercadolibre-api.checkleaked.cc. The PRECIOCENSO_KEY environment variable is optional.
+compatibility: Needs Python 3.8+ (standard library only) and outbound HTTPS to api.preciocenso.com. The PRECIOCENSO_KEY environment variable is optional.
 metadata:
-  author: mercadolibre.checkleaked.cc
+  author: preciocenso.com
   version: "1.2.0"
-  homepage: https://mercadolibre.checkleaked.cc/en
-  docs: https://mercadolibre.checkleaked.cc/en/docs
+  homepage: https://preciocenso.com/en
+  docs: https://preciocenso.com/en/docs
 ---
 
 # Mercado Libre and Falabella prices with PrecioCenso
@@ -69,8 +69,9 @@ Chile, Peru and Colombia only: `country` is CL, PE or CO.
 **Product id** is the number after `/product/` in the address: `153875263`. In a search result it is `product_id`. Two sizes or
 colours can have two prices: `falabella_price_history` takes a `sku`.
 
-`category`, `collection` and `filters`, as `falabella_menu` and `falabella_categories` give them, go in `falabella_search` as they are.
-Pass the `filters` of an entry too: without them, "Size M" and "Size L" open the same list.
+`category` and `filters`, as `falabella_menu` and `falabella_categories` give them, go in `falabella_search` as they are. Pass the
+`filters` of an entry too: without them, "Size M" and "Size L" open the same list. A `collection` is a campaign: many have no list of
+products and answer 404, and Colombia has none. Then search for its name instead.
 
 **Two prices.** `card_price` is only for people who pay with the card of the shop. Compare `price`, and name the other one apart.
 
@@ -84,12 +85,12 @@ Otherwise call `mercadolibre_search_history` once per country and compare `media
 
 ## 2. Key and limits
 
-To connect with a key, the user pastes one text, or you follow <https://mercadolibre.checkleaked.cc/setup.txt>: it asks for the key once and
+To connect with a key, the user pastes one text, or you follow <https://preciocenso.com/setup.txt>: it asks for the key once and
 puts it in the settings of the client.
 
 Without a key, lists stop at ten rows and there is a limit of 40 requests in 15 minutes. Say so when it limits the
 answer. For complete lists the user can get a free trial key (100 requests, 7 days) at
-<https://mercadolibre.checkleaked.cc/en/start?plan=trial> and set it as `PRECIOCENSO_KEY` for
+<https://preciocenso.com/en/start?plan=trial> and set it as `PRECIOCENSO_KEY` for
 the script. Outside that setup, do not ask for the key, print it or write it into a file.
 
 With a key, each call uses one request of the pack. Before a job of more than about 20 calls, say how many it takes and
@@ -135,6 +136,6 @@ Recipes, REST addresses and errors: [references/api.md](references/api.md).
 
 ## 6. When the script cannot run
 
-- `Could not reach mercadolibre-api.checkleaked.cc`: the sandbox blocks the network. On Claude.ai, add that host to the
-  allowed domains, or connect the MCP server `https://mercadolibre-api.checkleaked.cc/mcp`, which has the same tools.
+- `Could not reach api.preciocenso.com`: the sandbox blocks the network. On Claude.ai, add that host to the
+  allowed domains, or connect the MCP server `https://api.preciocenso.com/mcp`, which has the same tools.
 - No Python: use the `curl` lines in [references/api.md](references/api.md).

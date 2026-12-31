@@ -2,8 +2,8 @@
   "name": "mercado-libre-prices",
   "version": "1.2.0",
   "description": "Search Mercado Libre in 18 countries and Falabella in Chile, Peru and Colombia, read a product, see its recorded price history and compare prices between countries through the unofficial PrecioCenso API. Works without a key, with shortened lists.",
-  "author": { "name": "PrecioCenso", "url": "https://mercadolibre.checkleaked.cc" },
-  "homepage": "https://mercadolibre.checkleaked.cc/en/mcp-server",
+  "author": { "name": "PrecioCenso", "url": "https://preciocenso.com" },
+  "homepage": "https://preciocenso.com/en/mcp-server",
   "repository": "https://github.com/eduair94/preciocenso-mcp",
   "license": "MIT",
   "keywords": ["mercado-libre", "mercadolivre", "falabella", "prices", "price-history", "ecommerce", "latin-america", "skill"]

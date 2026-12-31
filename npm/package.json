@@ -1,6 +1,6 @@
 {
   "name": "preciocenso",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Mercado Libre products, prices and price history in 18 countries: a typed client and a local MCP server for Claude, Cursor and other AI apps, with no dependencies.",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -49,7 +49,7 @@
     "url": "git+https://github.com/eduair94/preciocenso-mcp.git",
     "directory": "npm"
   },
-  "homepage": "https://mercadolibre.checkleaked.cc/en",
+  "homepage": "https://preciocenso.com/en",
   "bugs": {
     "url": "https://github.com/eduair94/preciocenso-mcp/issues"
   },

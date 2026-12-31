@@ -37,7 +37,7 @@ claude mcp add mercadolibre -e PRECIOCENSO_KEY=your-key -- uvx preciocenso mcp
 }
 ```
 
-The command connects your app to the hosted server `https://mercadolibre-api.checkleaked.cc/mcp`, so new tools appear
+The command connects your app to the hosted server `https://api.preciocenso.com/mcp`, so new tools appear
 without an update. Apps that accept an address can use that one directly.
 
 ## Balance and usage of your key
@@ -57,8 +57,8 @@ An answer uses one request. So does "not found" (404): nothing exists for that i
 What the API refuses or cannot read uses none. When an answer is lost on the way it may have been counted, so the client
 does not ask again.
 
-The API needs a key. A [trial key](https://mercadolibre.checkleaked.cc/en/start?plan=trial) gives 100 requests for 7 days,
-free and without a card. For more, see the [prices](https://mercadolibre.checkleaked.cc/en/pricing).
+The API needs a key. A [trial key](https://preciocenso.com/en/start?plan=trial) gives 100 requests for 7 days,
+free and without a card. For more, see the [prices](https://preciocenso.com/en/pricing).
 
 ```bash
 pip install preciocenso
@@ -92,4 +92,4 @@ waits and asks again, twice at most; `PrecioCenso(retries=0)` turns that off. Py
 
 Do not put your key in the code of a web page: everyone who opens it can read the key.
 
-[Documentation](https://mercadolibre.checkleaked.cc/en/docs) · [Source](https://github.com/eduair94/preciocenso-mcp) · admin@checkleaked.cc · MIT
+[Documentation](https://preciocenso.com/en/docs) · [Source](https://github.com/eduair94/preciocenso-mcp) · admin@checkleaked.cc · MIT

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "preciocenso"
-version = "1.0.1"
+version = "1.0.2"
 description = "Mercado Libre products, prices and price history in 18 countries: a client and a local MCP server for Claude, Cursor and other AI apps, with no dependencies."
 readme = "README.md"
 requires-python = ">=3.8"
@@ -39,8 +39,8 @@ dev = ["pytest>=7", "mypy>=1.8"]
 preciocenso = "preciocenso.cli:main"
 
 [project.urls]
-Homepage = "https://mercadolibre.checkleaked.cc/en"
-Documentation = "https://mercadolibre.checkleaked.cc/en/docs"
+Homepage = "https://preciocenso.com/en"
+Documentation = "https://preciocenso.com/en/docs"
 Repository = "https://github.com/eduair94/preciocenso-mcp"
 Issues = "https://github.com/eduair94/preciocenso-mcp/issues"
 

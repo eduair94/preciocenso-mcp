@@ -9,5 +9,5 @@ process.exitCode = await runCli({
   usageUrl: `${BASE_URL}/v1/usage`,
   keyHeader: 'x-api-key',
   keyEnv: ['PRECIOCENSO_KEY'],
-  keyUrl: 'https://mercadolibre.checkleaked.cc/en/pricing',
+  keyUrl: 'https://preciocenso.com/en/pricing',
 });

@@ -2,9 +2,9 @@
 
 ## REST
 
-Base address `https://mercadolibre-api.checkleaked.cc`, key in the `x-api-key` header. REST always needs a key. All requests
-are GET. OpenAPI file: <https://mercadolibre-api.checkleaked.cc/openapi.json>. Interactive reference:
-<https://mercadolibre.checkleaked.cc/en/docs/reference>.
+Base address `https://api.preciocenso.com`, key in the `x-api-key` header. REST always needs a key. All requests
+are GET. OpenAPI file: <https://api.preciocenso.com/openapi.json>. Interactive reference:
+<https://preciocenso.com/en/docs/reference>.
 
 | Tool | Address |
 | --- | --- |
@@ -38,26 +38,26 @@ are GET. OpenAPI file: <https://mercadolibre-api.checkleaked.cc/openapi.json>. I
 - `filters` (Falabella): a JSON object, copied from `facets[].values[].filter` of a search.
 
 ```bash
-curl "https://mercadolibre-api.checkleaked.cc/v1/search?q=air%20fryer&country=MX" -H "x-api-key: $PRECIOCENSO_KEY"
+curl "https://api.preciocenso.com/v1/search?q=air%20fryer&country=MX" -H "x-api-key: $PRECIOCENSO_KEY"
 ```
 
 Without a key, call the MCP address:
 
 ```bash
-curl -X POST https://mercadolibre-api.checkleaked.cc/mcp \
+curl -X POST https://api.preciocenso.com/mcp \
   -H "content-type: application/json" -H "accept: application/json, text/event-stream" \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"mercadolibre_topic","arguments":{"id":"iphone"}}}'
 ```
 
 ## Buying requests
 
-`GET https://mercadolibre.checkleaked.cc/api/agent` has the packs, their prices and the steps. The user agrees to the price first
+`GET https://preciocenso.com/api/agent` has the packs, their prices and the steps. The user agrees to the price first
 and pays on the page of the answer.
 
 ```bash
-curl -X POST https://mercadolibre.checkleaked.cc/api/agent/orders -H "content-type: application/json" \
+curl -X POST https://preciocenso.com/api/agent/orders -H "content-type: application/json" \
   -d '{"requests":20000,"email":"USER_EMAIL","payWith":"paypal"}'
-curl -X POST https://mercadolibre.checkleaked.cc/api/agent/orders/status -H "content-type: application/json" \
+curl -X POST https://preciocenso.com/api/agent/orders/status -H "content-type: application/json" \
   -d '{"orderId":"ORDER_ID","token":"TOKEN"}'
 ```
 
