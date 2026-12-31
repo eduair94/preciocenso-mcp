@@ -10,6 +10,9 @@ are GET. OpenAPI file: <https://api.preciocenso.com/openapi.json>. Interactive r
 | --- | --- |
 | `mercadolibre_search` | `/v1/search?q=&country=&limit=&page=&sort=&min_price=&max_price=&condition=&free_shipping=&category=` |
 | `mercadolibre_product` | `/v1/products/{id}?include=` |
+| `mercadolibre_product_specs` | `/v1/products/{id}/specs?country=` |
+| `mercadolibre_product_variations` | `/v1/products/{id}/variations?country=` |
+| `mercadolibre_seller` | `/v1/sellers/{id}` |
 | `mercadolibre_price_history` | `/v1/products/{id}/history` |
 | `mercadolibre_search_history` | `/v1/search/history?q=&country=&days=` |
 | `mercadolibre_price_drops` | `/v1/price-drops?country=&days=&min_percent=&kind=&limit=&page=` |
