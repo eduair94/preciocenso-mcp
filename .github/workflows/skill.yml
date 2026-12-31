@@ -50,7 +50,8 @@ jobs:
         working-directory: skills/mercado-libre-prices
         run: |
           python -I scripts/mercado-libre-prices.py call mercadolibre_topic id=iphone | python -c "import json,sys; assert len(json.load(sys.stdin)['answer']['countries']) >= 6"
-          python -I scripts/mercado-libre-prices.py call falabella_topic id=iphone | python -c "import json,sys; assert len(json.load(sys.stdin)['answer']['countries']) == 3"
+          # laptop: sold in the three countries. Falabella Colombia has few iPhones, and the history leaves such a day out.
+          python -I scripts/mercado-libre-prices.py call falabella_topic id=laptop | python -c "import json,sys; assert len(json.load(sys.stdin)['answer']['countries']) == 3"
           code=0; python -I scripts/mercado-libre-prices.py call mercadolibre_search q=iphone > bad.json || code=$?
           test "$code" = 1 && grep -q 'needs: country' bad.json
           code=0; PRECIOCENSO_KEY=wrong python -I scripts/mercado-libre-prices.py call mercadolibre_topics > bad.json || code=$?
